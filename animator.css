@@ -1,0 +1,380 @@
+/* All styling for the Animator app. Its code only attaches class names. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+/* ── Layout: two columns ─────────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: #1a1a2e;
+  color: #d4c5a0;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+/* Left column: the code editor. */
+.code-col {
+  width: 42%;
+  min-width: 320px;
+  max-width: 720px;
+  flex-shrink: 0;
+  display: flex;
+  border-right: 1px solid #3a3a5e;
+  background: #0f0f1e;
+}
+
+/* The code column stays in the DOM when collapsed, so CodeMirror keeps its
+   state; hiding it gives the right column the full width. */
+.app.code-hidden .code-col { display: none; }
+
+/* A small emoji button (the code pane's collapse toggle, and the playback
+   controls once they exist). */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2a2a4a;
+  color: #d4c5a0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 5px 8px;
+}
+.icon-btn:hover { background: #3a3a5e; }
+
+/* ── Code panel (left column) ───────────────────────────────────────────── */
+
+.code-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #1a1a3e;
+  border-bottom: 1px solid #3a3a5e;
+}
+.code-title {
+  color: #e8d8b0;
+  font-family: 'Georgia', serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+/* The drop-down menu of saved drawings, between the title and the hide button. */
+.drawing-select {
+  flex: 1;
+  min-width: 0;
+  max-width: 240px;
+  margin-right: auto;
+  padding: 4px 8px;
+  border: 1px solid #3a3a5e;
+  border-radius: 4px;
+  background: #0d0d1a;
+  color: #cfe3ff;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  cursor: pointer;
+}
+.drawing-select:hover { border-color: #6a6aaa; }
+
+/* Wrapper holding the editor. */
+.code-editor-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+}
+/* CodeMirror mount node: grows to fill the panel. */
+.code-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: #0d0d1a;
+}
+.code-editor .cm-editor { width: 100%; height: 100%; }
+
+/* Collapsible reference of the built-ins available to draw functions. */
+.reference {
+  margin: 8px 14px 0;
+  border: 1px solid #3a3a5e;
+  border-radius: 4px;
+  background: #0d0d1a;
+  overflow: hidden;
+}
+.reference-summary {
+  padding: 6px 12px;
+  cursor: pointer;
+  color: #b8a888;
+  font-family: monospace;
+  font-size: 12px;
+  user-select: none;
+}
+.reference-summary:hover { color: #e8d8b0; }
+.reference-body {
+  padding: 4px 12px 10px;
+  border-top: 1px solid #3a3a5e;
+}
+.reference-group { margin-top: 8px; }
+.reference-group-title {
+  color: #8a8aca;
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.reference-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 1px 0;
+}
+.reference-sig {
+  color: #89ddff;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre;
+}
+.reference-desc { color: #6a7a8a; font-size: 11px; }
+
+/* ── Animation area (right column) ──────────────────────────────────────── */
+
+.canvas-area {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #0a0a14;
+}
+
+/* The space above the control bar, which the canvas is centred in and sized to. */
+.canvas-stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+
+/* Mochi's pet panel: care buttons, mood bar, and fullness, above the controls. */
+.pet-panel {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  padding: 10px 16px;
+  border-top: 1px solid #2a2a44;
+  background: #161626;
+  color: #cfe3ff;
+  font-size: 13px;
+}
+.pet-buttons {
+  display: flex;
+  gap: 8px;
+}
+.care-btn { padding: 6px 12px; }
+.pet-buttons { flex-wrap: wrap; align-items: center; }
+.exploded { color: #ffb070; font-weight: 600; }
+/* Exercise while Mochi is too hungry: dimmed, but still pressable so Mochi can
+   refuse. */
+.too-hungry { opacity: 0.55; border-style: dashed; }
+.mood {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.mood-title {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  color: #8a9aaa;
+}
+/* The meter: red (super sad) through yellow (neutral) to green (thrilled), with
+   a marker at the current mood. */
+.mood-bar {
+  position: relative;
+  flex: 1;
+  min-width: 100px;
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(to right, #e0505a, #f0c040 50%, #4cc870);
+}
+.mood-marker {
+  position: absolute;
+  top: -4px;
+  width: 6px;
+  height: 18px;
+  margin-left: -3px;
+  border-radius: 3px;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px #0a0a14;
+  transition: left 0.3s ease;
+}
+.mood-stage {
+  min-width: 9ch;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  color: #e8d8b0;
+}
+
+/* Mochi's fullness meter, in the canvas's top-right corner. */
+.pet-stats {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  width: 190px;
+  padding: 10px 12px;
+  border: 1px solid #2a2a44;
+  border-radius: 6px;
+  background: rgba(18, 18, 31, 0.85);
+  color: #cfe3ff;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.stat-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.stat-label { color: #8a9aaa; }
+.stat-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: #2a2a44;
+  overflow: hidden;
+}
+.stat-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+.fill-fullness { background: #f08a5a; }
+/* Fullness warnings: a hint when stuffed, and big and red when full. */
+.stat-stuffed {
+  margin-top: -4px;
+  color: #ffb070;
+  font-weight: 600;
+}
+.stat-full {
+  margin-top: -4px;
+  color: #ff3b3b;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* The control bar along the bottom of the animation area. */
+.anim-controls {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  padding: 10px 16px;
+  border-top: 1px solid #2a2a44;
+  background: #12121f;
+  color: #cfe3ff;
+  font-size: 13px;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.slider-label {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  color: #8a9aaa;
+}
+.slider {
+  flex: 1;
+  min-width: 80px;
+  accent-color: #e8d8b0;
+}
+.slider-value {
+  min-width: 4.5ch;
+  text-align: right;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.control-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.text-btn {
+  padding: 4px 12px;
+  border: 1px solid #3a3a5e;
+  border-radius: 4px;
+  background: #1a1a2e;
+  color: #cfe3ff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.text-btn:hover { background: #3a3a5e; }
+
+/* The error from code that failed to parse or evaluate, overlaid on the bottom
+   of the animation area while the last working drawing stays visible. */
+.error-banner {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 10;
+  margin: 0;
+  padding: 10px 14px;
+  max-height: 40%;
+  overflow: auto;
+  border: 1px solid #a33;
+  border-radius: 4px;
+  background: rgba(60, 12, 16, 0.92);
+  color: #ffd0d0;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Button that reveals the code column again when it is hidden. */
+.reveal-code {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+}
+
+/* A centred square that fits the (possibly non-square) animation area. Give your
+   <canvas> this class, so that drawings aren't stretched. */
+.canvas {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+}
+
